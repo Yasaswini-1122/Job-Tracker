@@ -8,7 +8,9 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #1f2937; }
-  nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
+  #authView { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  #authView .card { width: 100%; max-width: 380px; padding: 28px; text-align: center; }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
   .hero { padding: 90px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
   .hero h1 { font-size: clamp(30px, 6vw, 54px); margin: 0; }
   .find { display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; margin: 24px auto 0; }
@@ -36,36 +38,15 @@
   .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
   details { padding: 14px; margin-bottom: 8px; }
-  .reveal { opacity: 0; transform: translateY(40px); transition: .7s; }
-  .reveal.on { opacity: 1; transform: none; }
   @media (max-width: 700px) { .split { grid-template-columns: 1fr; } #detail { position: static; } .stats { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
-<nav><b>💼 Job Portal</b><div><a href="#jobs">Jobs</a> &nbsp; <button id="navBtn">Login</button></div></nav>
 
-<header class="hero">
-  <h1>Find your first job</h1>
-  <p>Search roles, check requirements, track applications.</p>
-  <div class="find">
-    <input id="qRole" placeholder="Job title or skill">
-    <input id="qPlace" placeholder="Location">
-    <button id="findBtn">Find Jobs</button>
-  </div>
-</header>
-
-<section class="sec" id="jobs">
-  <h2>Latest jobs (demo)</h2>
-  <p class="pills">
-    <button data-cat="All">All</button> <button data-cat="IT">IT</button>
-    <button data-cat="Office">Office</button> <button data-cat="Support">Support</button>
-    <button data-cat="Marketing">Marketing</button>
-  </p>
-  <div class="split"><div id="cards"></div><div id="detail" class="card"></div></div>
-</section>
-
-<section class="sec" id="account">
-  <div id="authView" class="card">
+<!-- 1. Login page -->
+<div id="authView">
+  <div class="card">
+    <h2>💼 Job Portal</h2>
     <h3 id="authTitle">Login</h3>
     <input id="email" type="email" placeholder="Email">
     <input id="password" type="password" placeholder="Password (min 6 chars)">
@@ -73,10 +54,37 @@
     <button onclick="submitAuth()" id="authBtn">Login</button>
     <button class="gray" onclick="toggleAuth()" id="toggleBtn">New user? Register</button>
   </div>
+</div>
 
-  <div id="appView" style="display:none">
+<!-- 2. Login ayyaka kanipinche portal -->
+<div id="portal" style="display:none">
+  <nav>
+    <b>💼 Job Portal</b>
+    <div><a href="#jobs">Jobs</a> &nbsp; <a href="#mine">My Applications</a> &nbsp; <button class="gray" onclick="logout()">Logout</button></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Find your first job</h1>
+    <p>Search roles, check requirements, track applications.</p>
+    <div class="find">
+      <input id="qRole" placeholder="Job title or skill">
+      <input id="qPlace" placeholder="Location">
+      <button id="findBtn">Find Jobs</button>
+    </div>
+  </header>
+
+  <section class="sec" id="jobs">
+    <h2>Latest jobs (demo)</h2>
+    <p class="pills">
+      <button data-cat="All">All</button> <button data-cat="IT">IT</button>
+      <button data-cat="Office">Office</button> <button data-cat="Support">Support</button>
+      <button data-cat="Marketing">Marketing</button>
+    </p>
+    <div class="split"><div id="cards"></div><div id="detail" class="card"></div></div>
+  </section>
+
+  <section class="sec" id="mine">
     <h2>My Applications</h2>
-    <div style="text-align:right"><button class="gray" onclick="logout()">Logout</button></div>
     <div class="stats">
       <div class="stat"><b id="sApplied">0</b>Applied</div>
       <div class="stat"><b id="sInterview">0</b>Interview</div>
@@ -99,26 +107,25 @@
       <option>Interview</option><option>Offer</option><option>Rejected</option>
     </select>
     <div id="list"></div>
-  </div>
-</section>
+  </section>
 
-<section class="sec reveal">
-  <h2>How to get hired</h2>
-  <div class="tiles">
-    <div class="card">📝<h3>1. Register</h3>Account create cheyandi.</div>
-    <div class="card">🔍<h3>2. Search</h3>Mee skills ki thagga role chudandi.</div>
-    <div class="card">📄<h3>3. Prepare</h3>Resume ready cheyandi.</div>
-    <div class="card">📊<h3>4. Track</h3>Status update cheyandi.</div>
-  </div>
-</section>
+  <section class="sec">
+    <h2>How to get hired</h2>
+    <div class="tiles">
+      <div class="card">📝<h3>1. Profile</h3>Mee skills list cheyandi.</div>
+      <div class="card">🔍<h3>2. Search</h3>Thagga role chudandi.</div>
+      <div class="card">📄<h3>3. Prepare</h3>Resume ready cheyandi.</div>
+      <div class="card">📊<h3>4. Track</h3>Status update cheyandi.</div>
+    </div>
+  </section>
 
-<section class="sec reveal">
-  <h2>Mee doubts</h2>
-  <details><summary>Fresher ni, apply cheyocha?</summary><p>Avunu. “Fresher” leda “Intern” ani unna jobs chudandi.</p></details>
-  <details><summary>Resume lo em undali?</summary><p>Contact, education, skills, projects. Okka page saripothundi.</p></details>
-  <details><summary>Job kosam money adigithe?</summary><p>Ivvakandi. Nijamaina companies apply cheyadaniki fee adagavu.</p></details>
-  <details><summary>Interview ki ela prepare avvali?</summary><p>Self introduction, mee project, job lo adigina skills practice cheyandi.</p></details>
-</section>
+  <section class="sec">
+    <h2>Mee doubts</h2>
+    <details><summary>Fresher ni, apply cheyocha?</summary><p>Avunu. “Fresher” leda “Intern” jobs chudandi.</p></details>
+    <details><summary>Resume lo em undali?</summary><p>Contact, education, skills, projects.</p></details>
+    <details><summary>Job kosam money adigithe?</summary><p>Ivvakandi. Nijamaina companies apply cheyadaniki fee adagavu.</p></details>
+  </section>
+</div>
 
 <script>
 // Demo jobs (sample data, real openings kaavu)
@@ -136,10 +143,10 @@ let isRegister = false;
 let category = "All";
 
 function show() {
-  $("authView").style.display = token ? "none" : "block";
-  $("appView").style.display = token ? "block" : "none";
-  $("navBtn").textContent = token ? "My Applications" : "Login";
-  if (token) { loadJobs(); loadStats(); }
+  $("authView").style.display = token ? "none" : "flex";
+  $("portal").style.display = token ? "block" : "none";
+  window.scrollTo(0, 0);
+  if (token) { loadJobs(); loadStats(); showJobs(); }
 }
 
 function toggleAuth() {
@@ -170,6 +177,8 @@ async function submitAuth() {
   if (data.token) {
     token = data.token;
     localStorage.setItem("token", token);
+    $("password").value = "";
+    $("authErr").textContent = "";
     show();
   } else {
     $("authErr").textContent = data.error || "Something went wrong";
@@ -237,10 +246,6 @@ function showDetail(j) {
     <button id="applyBtn">Save as applied</button>
     <p><small>Demo job: company ki application velladu, mee tracker lo matrame save avtundi.</small></p>`;
   $("applyBtn").onclick = async () => {
-    if (!token) {
-      $("authErr").textContent = "Please login first";
-      return $("account").scrollIntoView();
-    }
     const saved = await api("/api/jobs", "POST", { company: j.company, role: j.role, status: "Applied" });
     if (!saved) return;
     $("applyBtn").textContent = "Saved ✓";
@@ -269,14 +274,8 @@ function showJobs() {
 
 $("findBtn").onclick = () => { showJobs(); $("jobs").scrollIntoView(); };
 document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { category = b.dataset.cat; showJobs(); });
-$("navBtn").onclick = () => $("account").scrollIntoView();
-
-const watcher = new IntersectionObserver(items =>
-  items.forEach(i => i.isIntersecting && i.target.classList.add("on")));
-document.querySelectorAll(".reveal").forEach(x => watcher.observe(x));
 
 show();
-showJobs();
 </script>
 </body>
 </html>
